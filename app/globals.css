@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to brown/cream fashion color palette */
+  --background: oklch(0.98 0.01 60);
+  --foreground: oklch(0.15 0.02 30);
+  --card: oklch(0.96 0.01 50);
+  --card-foreground: oklch(0.15 0.02 30);
+  --popover: oklch(0.96 0.01 50);
+  --popover-foreground: oklch(0.15 0.02 30);
+  --primary: oklch(0.35 0.08 45); /* Rich brown */
+  --primary-foreground: oklch(0.98 0.01 60);
+  --secondary: oklch(0.85 0.03 50); /* Cream */
+  --secondary-foreground: oklch(0.15 0.02 30);
+  --muted: oklch(0.92 0.01 55);
+  --muted-foreground: oklch(0.45 0.03 40);
+  --accent: oklch(0.65 0.06 40); /* Warm gold */
+  --accent-foreground: oklch(0.98 0.01 60);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.88 0.01 50);
+  --input: oklch(0.88 0.01 50);
+  --ring: oklch(0.35 0.08 45);
+  --chart-1: oklch(0.35 0.08 45);
+  --chart-2: oklch(0.85 0.03 50);
+  --chart-3: oklch(0.65 0.06 40);
+  --chart-4: oklch(0.25 0.05 35);
+  --chart-5: oklch(0.75 0.04 45);
+  --radius: 1rem;
+  --sidebar: oklch(0.96 0.01 50);
+  --sidebar-foreground: oklch(0.15 0.02 30);
+  --sidebar-primary: oklch(0.35 0.08 45);
+  --sidebar-primary-foreground: oklch(0.98 0.01 60);
+  --sidebar-accent: oklch(0.92 0.01 55);
+  --sidebar-accent-foreground: oklch(0.15 0.02 30);
+  --sidebar-border: oklch(0.88 0.01 50);
+  --sidebar-ring: oklch(0.35 0.08 45);
+}
+
+.dark {
+  --background: oklch(0.08 0.02 30);
+  --foreground: oklch(0.95 0.01 60);
+  --card: oklch(0.12 0.02 35);
+  --card-foreground: oklch(0.95 0.01 60);
+  --popover: oklch(0.12 0.02 35);
+  --popover-foreground: oklch(0.95 0.01 60);
+  --primary: oklch(0.65 0.06 40);
+  --primary-foreground: oklch(0.08 0.02 30);
+  --secondary: oklch(0.18 0.03 35);
+  --secondary-foreground: oklch(0.95 0.01 60);
+  --muted: oklch(0.15 0.02 35);
+  --muted-foreground: oklch(0.65 0.03 45);
+  --accent: oklch(0.75 0.04 45);
+  --accent-foreground: oklch(0.08 0.02 30);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.18 0.03 35);
+  --input: oklch(0.18 0.03 35);
+  --ring: oklch(0.65 0.06 40);
+  --chart-1: oklch(0.65 0.06 40);
+  --chart-2: oklch(0.75 0.04 45);
+  --chart-3: oklch(0.35 0.08 45);
+  --chart-4: oklch(0.25 0.05 35);
+  --chart-5: oklch(0.85 0.03 50);
+  --sidebar: oklch(0.12 0.02 35);
+  --sidebar-foreground: oklch(0.95 0.01 60);
+  --sidebar-primary: oklch(0.65 0.06 40);
+  --sidebar-primary-foreground: oklch(0.08 0.02 30);
+  --sidebar-accent: oklch(0.15 0.02 35);
+  --sidebar-accent-foreground: oklch(0.95 0.01 60);
+  --sidebar-border: oklch(0.18 0.03 35);
+  --sidebar-ring: oklch(0.65 0.06 40);
+}
+
+/* Added Google Fonts import for elegant fashion typography */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap");
+
+@theme inline {
+  /* Updated font families for fashion aesthetic */
+  --font-sans: "Inter", var(--font-geist-sans);
+  --font-serif: "Playfair Display", serif;
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Enhanced scrollbar styling for luxury feel */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--muted);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary), var(--accent));
+  border-radius: 6px;
+  border: 2px solid var(--background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--accent), var(--primary));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Added sophisticated fashion animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(1deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.float-animation {
+  animation: float 8s ease-in-out infinite;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.scale-in {
+  animation: scaleIn 0.6s ease-out forwards;
+}
+
+/* Added luxury fashion-specific styles */
+.luxury-border {
+  position: relative;
+}
+
+.luxury-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  background: linear-gradient(45deg, var(--primary), var(--accent), var(--primary));
+  border-radius: inherit;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: xor;
+  -webkit-mask-composite: xor;
+}
+
+.text-shadow-luxury {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Horizontal scroll container styling */
+.horizontal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) var(--muted);
+}
+
+.horizontal-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.horizontal-scroll::-webkit-scrollbar-track {
+  background: var(--muted);
+  border-radius: 4px;
+}
+
+.horizontal-scroll::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
